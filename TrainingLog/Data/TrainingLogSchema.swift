@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 enum TrainingLogSchemaV1: VersionedSchema {
-    static let versionIdentifier = Schema.Version(1, 0, 0)
+    static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
     static var models: [any PersistentModel.Type] {
         [WorkoutRecord.self, WorkoutExerciseRecord.self, SetRecord.self]
     }
