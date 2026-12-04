@@ -1,0 +1,222 @@
+[
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000001",
+    "name": "杠铃卧推",
+    "aliases": ["卧推", "平板卧推", "barbell bench press"],
+    "muscleGroups": ["chest", "triceps", "shoulders"],
+    "equipment": "barbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000002",
+    "name": "上斜哑铃卧推",
+    "aliases": ["上斜哑铃推胸", "incline dumbbell press"],
+    "muscleGroups": ["chest", "shoulders", "triceps"],
+    "equipment": "dumbbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000003",
+    "name": "绳索夹胸",
+    "aliases": ["龙门架夹胸", "cable fly"],
+    "muscleGroups": ["chest"],
+    "equipment": "cable",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000004",
+    "name": "器械推胸",
+    "aliases": ["坐姿推胸", "machine chest press"],
+    "muscleGroups": ["chest", "triceps"],
+    "equipment": "machine",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000005",
+    "name": "高位下拉",
+    "aliases": ["下拉", "lat pulldown"],
+    "muscleGroups": ["back", "biceps"],
+    "equipment": "cable",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000006",
+    "name": "坐姿绳索划船",
+    "aliases": ["坐姿划船", "seated cable row"],
+    "muscleGroups": ["back", "biceps"],
+    "equipment": "cable",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000007",
+    "name": "杠铃划船",
+    "aliases": ["俯身杠铃划船", "barbell row"],
+    "muscleGroups": ["back", "biceps"],
+    "equipment": "barbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000008",
+    "name": "引体向上",
+    "aliases": ["引体", "pull-up", "pull up"],
+    "muscleGroups": ["back", "biceps"],
+    "equipment": "bodyweight",
+    "isBodyweight": true,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000009",
+    "name": "杠铃深蹲",
+    "aliases": ["深蹲", "barbell squat", "back squat"],
+    "muscleGroups": ["quads", "glutes", "core"],
+    "equipment": "barbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000010",
+    "name": "罗马尼亚硬拉",
+    "aliases": ["RDL", "romanian deadlift"],
+    "muscleGroups": ["hamstrings", "glutes", "back"],
+    "equipment": "barbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000011",
+    "name": "传统硬拉",
+    "aliases": ["硬拉", "deadlift", "conventional deadlift"],
+    "muscleGroups": ["back", "glutes", "hamstrings"],
+    "equipment": "barbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000012",
+    "name": "腿举",
+    "aliases": ["腿部推蹬", "蹬腿", "leg press"],
+    "muscleGroups": ["quads", "glutes"],
+    "equipment": "machine",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000013",
+    "name": "杠铃臀推",
+    "aliases": ["臀推", "barbell hip thrust"],
+    "muscleGroups": ["glutes", "hamstrings"],
+    "equipment": "barbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000014",
+    "name": "站姿提踵",
+    "aliases": ["提踵", "standing calf raise"],
+    "muscleGroups": ["calves"],
+    "equipment": "machine",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000015",
+    "name": "哑铃肩推",
+    "aliases": ["哑铃推举", "dumbbell shoulder press"],
+    "muscleGroups": ["shoulders", "triceps"],
+    "equipment": "dumbbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000016",
+    "name": "哑铃侧平举",
+    "aliases": ["侧平举", "lateral raise"],
+    "muscleGroups": ["shoulders"],
+    "equipment": "dumbbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000017",
+    "name": "绳索面拉",
+    "aliases": ["面拉", "face pull"],
+    "muscleGroups": ["shoulders", "back"],
+    "equipment": "cable",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000018",
+    "name": "哑铃弯举",
+    "aliases": ["二头弯举", "dumbbell curl"],
+    "muscleGroups": ["biceps"],
+    "equipment": "dumbbell",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000019",
+    "name": "绳索下压",
+    "aliases": ["三头下压", "triceps pushdown"],
+    "muscleGroups": ["triceps"],
+    "equipment": "cable",
+    "isBodyweight": false,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000020",
+    "name": "俯卧撑",
+    "aliases": ["push-up", "push up"],
+    "muscleGroups": ["chest", "triceps", "core"],
+    "equipment": "bodyweight",
+    "isBodyweight": true,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000021",
+    "name": "双杠臂屈伸",
+    "aliases": ["臂屈伸", "dip", "dips"],
+    "muscleGroups": ["triceps", "chest", "shoulders"],
+    "equipment": "bodyweight",
+    "isBodyweight": true,
+    "isCustom": false,
+    "isArchived": false
+  },
+  {
+    "id": "8634F1A4-39E0-4B49-8A12-000000000022",
+    "name": "卷腹",
+    "aliases": ["仰卧卷腹", "crunch"],
+    "muscleGroups": ["core"],
+    "equipment": "bodyweight",
+    "isBodyweight": true,
+    "isCustom": false,
+    "isArchived": false
+  }
+]
