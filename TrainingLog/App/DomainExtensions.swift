@@ -6,16 +6,23 @@ import Foundation
 extension Workout {
     var isInProgress: Bool { endedAt == nil }
 
+    /// 界面显示用：有标题用标题，否则用「训练」。
+    var displayTitle: String {
+        guard let title, !title.trimmingCharacters(in: .whitespaces).isEmpty else { return "训练" }
+        return title
+    }
+
     static func make(
         startedAt: Date,
         endedAt: Date? = nil,
         templateID: UUID? = nil,
+        title: String? = nil,
         rest: RestSetting,
         exercises: [WorkoutExercise] = [],
         note: String = ""
     ) -> Workout {
         Workout(id: UUID(), startedAt: startedAt, endedAt: endedAt, templateID: templateID,
-                rest: rest, exercises: exercises, note: note)
+                title: title, rest: rest, exercises: exercises, note: note)
     }
 }
 

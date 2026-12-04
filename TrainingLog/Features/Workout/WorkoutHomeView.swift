@@ -81,7 +81,7 @@ private struct ActiveWorkoutRow: View {
         let summary = services.workouts.summary(of: workout)
         VStack(alignment: .leading, spacing: 4) {
             TimelineView(.periodic(from: workout.startedAt, by: 60)) { context in
-                Text("已训练 \(Format.duration(context.date.timeIntervalSince(workout.startedAt)))")
+                Text("\(workout.displayTitle) · 已训练 \(Format.duration(context.date.timeIntervalSince(workout.startedAt)))")
                     .font(.headline)
             }
             Text("\(workout.exercises.count) 个动作 · 完成 \(summary.completedWorkingSets) 组")

@@ -52,7 +52,7 @@ extension MockDatabase {
         let pullDay = day(-4)
         let legDay = day(-2)
         db.workouts = [
-            .make(startedAt: legDay, endedAt: legDay.addingTimeInterval(55 * 60), templateID: legs.id, rest: legs.rest, exercises: [
+            .make(startedAt: legDay, endedAt: legDay.addingTimeInterval(55 * 60), templateID: legs.id, title: legs.name, rest: legs.rest, exercises: [
                 .make(exerciseID: id("杠铃深蹲"), sets: [
                     done(40, 10, warmup: true, at: legDay), done(80, 6, at: legDay), done(80, 6, at: legDay), done(80, 5, at: legDay),
                 ]),
@@ -60,7 +60,7 @@ extension MockDatabase {
                     done(60, 10, at: legDay), done(60, 10, at: legDay), done(60, 9, at: legDay),
                 ]),
             ]),
-            .make(startedAt: pullDay, endedAt: pullDay.addingTimeInterval(48 * 60), templateID: pull.id, rest: pull.rest, exercises: [
+            .make(startedAt: pullDay, endedAt: pullDay.addingTimeInterval(48 * 60), templateID: pull.id, title: pull.name, rest: pull.rest, exercises: [
                 .make(exerciseID: id("引体向上"), sets: [
                     done(nil, 8, at: pullDay), done(nil, 7, at: pullDay), done(nil, 6, at: pullDay),
                 ]),
@@ -68,7 +68,7 @@ extension MockDatabase {
                     done(50, 10, at: pullDay), done(50, 10, at: pullDay), done(50, 8, at: pullDay),
                 ]),
             ]),
-            .make(startedAt: pushDay, endedAt: pushDay.addingTimeInterval(62 * 60), templateID: push.id, rest: push.rest, exercises: [
+            .make(startedAt: pushDay, endedAt: pushDay.addingTimeInterval(62 * 60), templateID: push.id, title: push.name, rest: push.rest, exercises: [
                 .make(exerciseID: id("杠铃卧推"), sets: [
                     done(40, 10, warmup: true, at: pushDay), done(57.5, 8, at: pushDay), done(57.5, 8, at: pushDay), done(57.5, 7, at: pushDay),
                 ]),

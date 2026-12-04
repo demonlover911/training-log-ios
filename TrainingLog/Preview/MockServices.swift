@@ -55,6 +55,7 @@ final class MockWorkoutStore: WorkoutStore {
         guard activeWorkout == nil else { throw MockError.alreadyInProgress }
         var workout = Workout.make(startedAt: .now, templateID: templateID, rest: db.preferences.defaultRest)
         if let templateID, let template = db.templates.first(where: { $0.id == templateID }) {
+            workout.title = template.name
             workout.rest = template.rest
             workout.exercises = template.exercises.map { $0.copiedWithNewIDs(resetCompletion: false) }
         }
@@ -213,19 +214,18 @@ final class MockRestTimerEngine: RestTimerEngine {
 
     var state: RestTimerState? { db.restTimer }
 
-    func start(for setID: UUID, targetSeconds: Int) {
-        if db.restTimer != nil { end() }
+    func start(for setID: UUID, targetSeconds: Int) throws {
+        if db.restTimer != nil { try end() }
         let now = Date.now
         db.restTimer = RestTimerState(
             startedAt: now,
             endsAt: now.addingTimeInterval(TimeInterval(targetSeconds)),
             targetSeconds: targetSeconds,
-            setID: setID,
-            isMinimized: false
+            setID: setID
         )
     }
 
-    func adjust(by seconds: Int) {
+    func adjust(by seconds: Int) throws {
         guard var timer = db.restTimer else { return }
         let newTarget = max(0, timer.targetSeconds + seconds)
         timer.targetSeconds = newTarget
@@ -233,7 +233,7 @@ final class MockRestTimerEngine: RestTimerEngine {
         db.restTimer = timer
     }
 
-    func end() {
+    func end() throws {
         guard let timer = db.restTimer else { return }
         db.restTimer = nil
         let actual = Int(Date.now.timeIntervalSince(timer.startedAt).rounded())

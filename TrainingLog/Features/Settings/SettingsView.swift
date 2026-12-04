@@ -9,7 +9,7 @@ struct SettingsView: View {
         Form {
             Section("训练") {
                 Picker("重量单位", selection: binding(\.displayUnit)) {
-                    ForEach([WeightUnit.kg, .lb], id: \.self) { Text($0.title).tag($0) }
+                    ForEach(WeightUnit.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 Stepper("正式组休息 \(prefs.defaultRest.workingSeconds) 秒",
                         value: binding(\.defaultRest.workingSeconds), in: 15...600, step: 15)

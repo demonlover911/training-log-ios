@@ -28,7 +28,7 @@ struct ActiveWorkoutView: View {
                         Button("放弃训练", role: .destructive) { confirmDiscard = true }
                     }
                 }
-                .navigationTitle("训练中")
+                .navigationTitle(workout.displayTitle)
                 .confirmationDialog("放弃后本次训练不会保存", isPresented: $confirmDiscard, titleVisibility: .visible) {
                     Button("放弃训练", role: .destructive) { discard() }
                 }

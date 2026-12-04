@@ -34,8 +34,11 @@ private struct WorkoutHistoryRow: View {
         let summary = services.workouts.summary(of: workout)
         let unit = services.preferences.preferences.displayUnit
         VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(Format.day(workout.startedAt)).font(.headline)
+            HStack(alignment: .firstTextBaseline) {
+                Text(workout.displayTitle).font(.headline)
+                Text(Format.day(workout.startedAt))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 Spacer()
                 Text(Format.duration(summary.duration))
                     .font(.subheadline)
@@ -91,8 +94,16 @@ struct WorkoutDetailView: View {
                     }
                 }
             }
-            .navigationTitle(Format.day(workout.startedAt))
+            .navigationTitle(workout.displayTitle)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    VStack(spacing: 0) {
+                        Text(workout.displayTitle).font(.headline)
+                        Text(Format.day(workout.startedAt)).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
         } else {
             EmptyStateView(title: "记录不存在", systemImage: "questionmark", message: "这次训练可能已被删除")
         }
