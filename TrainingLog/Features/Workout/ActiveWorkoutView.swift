@@ -6,6 +6,7 @@ struct ActiveWorkoutView: View {
     @Environment(\.dismiss) private var dismiss
     let workoutID: UUID
     @State private var confirmDiscard = false
+    @State private var errorMessage: String?
 
     var body: some View {
         Group {
@@ -31,19 +32,32 @@ struct ActiveWorkoutView: View {
                 .confirmationDialog("放弃后本次训练不会保存", isPresented: $confirmDiscard, titleVisibility: .visible) {
                     Button("放弃训练", role: .destructive) { discard() }
                 }
+                .alert("操作失败", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+                    Button("好", role: .cancel) {}
+                } message: {
+                    Text("\(errorMessage ?? "")\n训练仍在进行，可以稍后重试。")
+                }
             } else {
                 EmptyStateView(title: "训练已结束", systemImage: "checkmark.circle", message: "可以在历史里查看这次训练")
             }
         }
     }
 
+    /// 只有写入成功才退出页面；失败时留在训练中并提示。
     private func finish() {
-        try? services.workouts.finish(workoutID, endedAt: .now)
-        dismiss()
+        perform { try services.workouts.finish(workoutID, endedAt: .now) }
     }
 
     private func discard() {
-        try? services.workouts.discardActive()
-        dismiss()
+        perform { try services.workouts.discardActive() }
+    }
+
+    private func perform(_ action: () throws -> Void) {
+        do {
+            try action()
+            dismiss()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 }

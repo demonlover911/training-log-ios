@@ -83,7 +83,7 @@ final class MockWorkoutStore: WorkoutStore {
 
     func workouts(in range: DateInterval) -> [Workout] {
         db.workouts
-            .filter { range.contains($0.startedAt) }
+            .filter { range.containsHalfOpen($0.startedAt) }
             .sorted { $0.startedAt > $1.startedAt }
     }
 
@@ -141,7 +141,7 @@ final class MockTemplateStore: TemplateStore {
     }
 
     func scheduled(in range: DateInterval) -> [ScheduledWorkout] {
-        db.scheduled.filter { range.contains($0.date) }.sorted { $0.date < $1.date }
+        db.scheduled.filter { range.containsHalfOpen($0.date) }.sorted { $0.date < $1.date }
     }
 
     func unschedule(_ id: UUID) throws {
@@ -157,7 +157,7 @@ final class MockStatsService: StatsService {
     func weeklySummary(containing date: Date) -> WeeklySummary {
         let week = db.calendar.dateInterval(of: .weekOfYear, for: date)
             ?? DateInterval(start: db.calendar.startOfDay(for: date), duration: 7 * 86_400)
-        let workouts = db.workouts.filter { !$0.isInProgress && week.contains($0.startedAt) }
+        let workouts = db.workouts.filter { !$0.isInProgress && week.containsHalfOpen($0.startedAt) }
         var setsByMuscle: [MuscleGroup: Int] = [:]
         for workout in workouts {
             for item in workout.exercises {
@@ -295,7 +295,7 @@ final class MockBodyWeightStore: BodyWeightStore {
     init(db: MockDatabase) { self.db = db }
 
     func entries(in range: DateInterval) -> [BodyWeightEntry] {
-        db.bodyWeights.filter { range.contains($0.date) }.sorted { $0.date > $1.date }
+        db.bodyWeights.filter { range.containsHalfOpen($0.date) }.sorted { $0.date > $1.date }
     }
 
     func latest(onOrBefore date: Date) -> BodyWeightEntry? { db.latestBodyWeight(onOrBefore: date) }

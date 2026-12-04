@@ -20,6 +20,13 @@ enum MockError: LocalizedError {
     }
 }
 
+extension DateInterval {
+    /// 含起点、不含终点。Foundation 的 contains 两端都含，恰在下一周零点的记录会同时落进两周。
+    func containsHalfOpen(_ date: Date) -> Bool {
+        date >= start && date < end
+    }
+}
+
 @MainActor
 @Observable
 final class MockDatabase {
