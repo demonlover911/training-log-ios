@@ -73,3 +73,9 @@
 - [ ] 周期计划、自动顺延和更长时间范围的趋势。
 - [ ] Apple 健康、Apple Watch 和跨设备同步。
 - [ ] 本地 AI 客户端的 MCP 直连，减少手动导入步骤。
+
+## 开发
+
+- 用 Xcode 打开 `TrainingLog.xcodeproj`，运行 `TrainingLog` scheme。最低支持 iOS 17。
+- 目前所有服务都是内存中的 Mock（`TrainingLog/Preview/`），启动时自带样例数据，不会落盘。后端实现完成后在 `TrainingLog/App/AppServices.swift` 的 `live()` 里替换。
+- 目录与前后端分工见 `docs/开发规划.md`。
