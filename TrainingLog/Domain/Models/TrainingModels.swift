@@ -1,6 +1,6 @@
 import Foundation
 
-enum WeightUnit: String, Codable, Hashable, Sendable {
+enum WeightUnit: String, Codable, CaseIterable, Hashable, Sendable {
     case kg, lb
 }
 
@@ -55,6 +55,7 @@ struct Workout: Identifiable, Hashable, Codable, Sendable {
     var startedAt: Date
     var endedAt: Date?
     var templateID: UUID?
+    var title: String?
     var rest: RestSetting
     var exercises: [WorkoutExercise]
     var note: String
@@ -78,5 +79,4 @@ struct RestTimerState: Hashable, Codable, Sendable {
     var endsAt: Date
     var targetSeconds: Int
     var setID: UUID
-    var isMinimized: Bool
 }

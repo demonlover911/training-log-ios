@@ -69,6 +69,7 @@ final class TrainingLogSchemaTests: XCTestCase {
         return Workout(
             id: UUID(),
             startedAt: startedAt,
+            title: "上肢训练",
             rest: RestSetting(workingSeconds: 90, warmupSeconds: 60),
             exercises: [
                 WorkoutExercise(

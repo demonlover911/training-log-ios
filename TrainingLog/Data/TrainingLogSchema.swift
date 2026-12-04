@@ -13,6 +13,7 @@ enum TrainingLogSchemaV1: VersionedSchema {
         var startedAt: Date
         var endedAt: Date?
         var templateID: UUID?
+        var title: String?
         var workingRestSeconds: Int
         var warmupRestSeconds: Int
         var note: String
@@ -24,6 +25,7 @@ enum TrainingLogSchemaV1: VersionedSchema {
             startedAt = workout.startedAt
             endedAt = workout.endedAt
             templateID = workout.templateID
+            title = workout.title
             workingRestSeconds = workout.rest.workingSeconds
             warmupRestSeconds = workout.rest.warmupSeconds
             note = workout.note
@@ -36,6 +38,7 @@ enum TrainingLogSchemaV1: VersionedSchema {
                 startedAt: startedAt,
                 endedAt: endedAt,
                 templateID: templateID,
+                title: title,
                 rest: RestSetting(workingSeconds: workingRestSeconds, warmupSeconds: warmupRestSeconds),
                 exercises: exercises.sorted { $0.position < $1.position }.map(\.value),
                 note: note

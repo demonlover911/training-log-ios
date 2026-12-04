@@ -44,9 +44,9 @@ protocol StatsService {
 @MainActor
 protocol RestTimerEngine {
     var state: RestTimerState? { get }
-    func start(for setID: UUID, targetSeconds: Int)
-    func adjust(by seconds: Int)
-    func end()
+    func start(for setID: UUID, targetSeconds: Int) throws
+    func adjust(by seconds: Int) throws
+    func end() throws
     func restoreIfNeeded()
 }
 
