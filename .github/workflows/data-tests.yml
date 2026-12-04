@@ -1,0 +1,44 @@
+name: 数据层测试
+
+on:
+  pull_request:
+    paths:
+      - 'TrainingLog/Data/**'
+      - 'TrainingLog/Domain/**'
+      - 'TrainingLogTests/**'
+      - '.github/workflows/data-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  swiftdata:
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 在 macOS 上验证 SwiftData 持久化
+        run: |
+          set -eu
+          test_package=$(mktemp -d)
+          mkdir -p "$test_package/Sources/TrainingLog" "$test_package/Tests"
+          for folder in Domain Data; do
+            ln -s "$PWD/TrainingLog/$folder" "$test_package/Sources/TrainingLog/$folder"
+          done
+          ln -s "$PWD/TrainingLogTests" "$test_package/Tests/TrainingLogTests"
+          cat > "$test_package/Package.swift" <<'SWIFT'
+          // swift-tools-version: 6.0
+          import PackageDescription
+
+          let package = Package(
+              name: "TrainingLog",
+              platforms: [.macOS(.v14)],
+              targets: [
+                  .target(name: "TrainingLog"),
+                  .testTarget(name: "TrainingLogTests", dependencies: ["TrainingLog"])
+              ]
+          )
+          SWIFT
+          swift test --package-path "$test_package"
